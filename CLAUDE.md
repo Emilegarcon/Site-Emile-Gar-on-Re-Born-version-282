@@ -28,11 +28,13 @@ GitHub Pages republie le site automatiquement (environ 1 minute). Domaine prévu
   `https://iwkwfi-et.myshopify.com/cart/<variantId>:1,…`
 - `SHOP.vid` relie chaque handle du site à l'identifiant numérique de sa variante Shopify.
   **Toute nouvelle pièce doit y être ajoutée**, sinon elle ne peut pas être payée.
-- `SHOP.token` : jeton public Storefront API (canal Headless), vide pour l'instant. S'il est renseigné, `syncShop()`
-  met à jour prix et disponibilité au chargement.
+- `SHOP.token` : jeton public Storefront API (canal « Emile Garçon Headless »), renseigné le 19/11/2026. `syncShop()` met à jour prix et
+  disponibilité au chargement ; une variante invisible pour ce canal est affichée « vendue ».
+- Newsletter : le formulaire `#nl` inscrit l'adresse comme client Shopify abonné (Storefront `unstable`, `customerEmailMarketingSubscribe`) ;
+  secours Web3Forms (`FORM_KEY`) puis messagerie. Envoi des campagnes : Shopify Email.
 - Créer une pièce : `productCreate` → prix/SKU (`productVariantsBulkUpdate`, politique de stock DENY) →
   stock 1 sur l'emplacement `gid://shopify/Location/121753895254` (Showroom) → photos et textes alternatifs (pousser d'abord les images sur GitHub, puis `productUpdate(product:{id}, media:[…])` avec `originalSource` = `https://raw.githubusercontent.com/Emilegarcon/Site-Emile-Gar-on-Re-Born-version-282/<commit>/img/<fichier>.webp` ; les envois directs vers Shopify sont bloqués) →
-  publication sur les canaux 356149526870 (Boutique en ligne), 356149559638 (Shop), 356149592406 (Point de vente).
+  publication sur les canaux 356149526870 (Boutique en ligne), 356149559638 (Shop), 356149592406 (Point de vente), 377695306070 (Headless : **obligatoire**, sinon `syncShop()` affiche la pièce comme vendue) et 373092221270 (Pinterest).
 - API 2026-10 : `productCreateMedia` est retiré (utiliser `productUpdate` avec `media`) ; `inventorySetQuantities` exige `changeFromQuantity` (0 pour une pièce neuve) et la directive `@idempotent(key:"…")`.
 - Pièce vendue : `etat:"vendue"` sur le site (ou retrait), produit **archivé** dans Shopify avec un stock à 0.
 - Ce qui n'est pas sur le site ne doit plus être disponible sur Shopify.
