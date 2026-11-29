@@ -463,7 +463,8 @@ br.br-d{display:none}@media (min-width:1200px){.m-lede.lede-wide{max-width:none!
 
 /* Fiche pièce */
 .pdp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);padding:28px 0 0}
-.gallery{display:grid;gap:28px}
+.gallery{display:grid;gap:28px;min-width:0}
+:has(>.gallery){min-width:0} /* évite que la galerie défilante élargisse la page sur mobile */
 .gallery .frame{height:auto;width:calc(100% - 14px);aspect-ratio:auto}
 .gallery .frame img{height:auto;aspect-ratio:auto;max-height:85vh;object-fit:cover}
 .gallery .frame figcaption,.split .frame figcaption{position:static;margin-top:22px}
