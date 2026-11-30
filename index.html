@@ -1550,15 +1550,11 @@ V.couture=()=>{
 };
 
 V.creation=(h,q)=>{ const c=findC(h); if(!c) return V.nf();
-  /* Gabarit fixe Couture : bascule Extérieur/Intérieur sur chaque création, deux images empilées par vue.
-     Un emplacement sans photo réelle reste visible comme cadre « photographie à réaliser ». */
-  const view=((q&&q.get("vue"))==="int"&&c.int.length)?"int":"ext", src=view==="int"?c.int:c.ext, draft=c.status!=="ACTIVE", inb=bag.includes(c.h);
-  const slots=src.length?src:[null]; /* seules les photos réelles sont affichées ; cadre vide uniquement si la vue n’a aucune photo */
-  const lbl=[view==="int"?x("Intérieur, doublure ouverte","Inside, lining open"):x("Extérieur, face","Outside, front"),
-             view==="int"?x("Intérieur, détail de doublure","Inside, lining detail"):x("Extérieur, dos ou détail","Outside, back or detail")];
+  /* Gabarit Couture : une seule galerie, photos extérieures puis intérieures (plus d’onglets Extérieur/Intérieur). */
+  const draft=c.status!=="ACTIVE", inb=bag.includes(c.h);
+  const slots=[...c.ext,...c.int];
   const gal=slots.map((im,i)=>{const n=`${String(i+1).padStart(2,"0")}/${String(slots.length).padStart(2,"0")}`;
-    return im?`<figure class="frame"><img src="${IMG[im.k]}" alt="${L(im.alt)}"><figcaption>${c.name} — ${view==="int"?x("Intérieur","Inside"):x("Extérieur","Outside")} ${n}</figcaption></figure>`
-             :`<figure class="frame"><div class="empty-frame">${lbl[i]} — ${x("photographie à réaliser","photograph to be taken")}</div><figcaption>${c.name} — ${view==="int"?x("Intérieur","Inside"):x("Extérieur","Outside")} ${n}</figcaption></figure>`;}).join("");
+    return `<figure class="frame"><img src="${IMG[im.k]}" alt="${L(im.alt)}"><figcaption>${c.name} — ${n}</figcaption></figure>`;}).join("");
   const others=C.filter(o=>o.h!==c.h);
   let act;
   if(draft) act=`<span class="price">${euro(c.prix)}</span><span class="status sold">${L(STATES.brouillon)}</span>
@@ -1572,7 +1568,7 @@ V.creation=(h,q)=>{ const c=findC(h); if(!c) return V.nf();
   return {title:`${c.name} — ${CNAME_TXT()} — Emile Garçon`, bar, html:`<div class="nuit" style="padding-bottom:clamp(48px,7vw,96px)"><div class="wrap">
     <nav class="crumbs" aria-label="${x("Fil d’Ariane","Breadcrumb")}"><ol><li><a href="#/couture">${CNAME_TXT()}</a></li><li aria-current="page">${c.name}</li></ol></nav>
     <div class="pdp">
-      <div>${c.int.length?`<div class="toggle chips" role="group" aria-label="${x("Vue de la création","Creation view")}"><button type="button" data-view="ext" aria-pressed="${view==="ext"}">${x("Extérieur","Outside")}</button><button type="button" data-view="int" aria-pressed="${view==="int"}">${x("Intérieur","Inside")}</button></div>`:""}
+      <div>
         <div class="gallery gallery-stack" aria-live="polite">${gal}</div><div class="more-photos"><p>${x("D’autres photos de cette pièce, détails, doublure, vous sont envoyées sur demande. Les foulards n’étant ni identiques ni symétriques, les photos présentées peuvent ne pas montrer la pièce dans son intégralité.","More photos of this piece, details, lining, are sent to you on request. As the scarves are neither identical nor symmetrical, the photos shown may not show the whole piece.")} <a class="link" data-mp href="mailto:${STUDIO_MAIL}?subject=${encodeURIComponent(x("Photos supplémentaires — ","Additional photos — ")+c.name)}&body=${encodeURIComponent(x(`Bonjour,\n\nJe suis intéressé par la pièce suivante : ${c.name}.\nPourriez-vous m’envoyer des photos supplémentaires (détails, doublure) ?\n\nMerci et à bientôt,\n`,`Hello,\n\nI am interested in the following piece: ${c.name}.\nCould you send me additional photos (details, lining)?\n\nThank you,\n`))}">${x("Demander des photos","Request photos")}</a></p><div class="mp-box" hidden><p class="mp-h">${x("Si votre messagerie ne s’ouvre pas, écrivez-nous à","If your email app does not open, write to us at")} <strong>${STUDIO_MAIL}</strong></p><pre class="mp-text">${esc(x("Objet : ","Subject: ")+(x("Photos supplémentaires — ","Additional photos — ")+c.name)+"\n\n"+x(`Bonjour,\n\nJe suis intéressé par la pièce suivante : ${c.name}.\nPourriez-vous m’envoyer des photos supplémentaires (détails, doublure) ?\n\nMerci et à bientôt,\n`,`Hello,\n\nI am interested in the following piece: ${c.name}.\nCould you send me additional photos (details, lining)?\n\nThank you,\n`))}</pre><button type="button" class="btn ghost mp-copy" data-mp-copy>${x("Copier le message","Copy the message")}</button></div></div></div>
       <div class="pinfo">
         <span class="eyebrow">Couture — ${x("pièce d’exception","exceptional piece")}</span>
