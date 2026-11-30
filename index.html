@@ -824,8 +824,8 @@ const t = k => UI[k] ? UI[k][LANG==="en"?1:0] : k;
 const TYPE = {Manteaux:["Manteaux","Coats"],Vestes:["Vestes","Jackets"],Chemises:["Chemises","Shirts"],"Étoles":["Étoles","Stoles"]};
 const TYPE1 = {Manteaux:["Manteau","Coat"],Vestes:["Veste","Jacket"],Chemises:["Chemise","Shirt"],"Étoles":["Étole","Stole"]};
 /* Catégories de filtre : par défaut le type ; les chemises se répartissent selon leur matière */
-const CAT = {...TYPE,"Chemises soie":["Chemises soie","Silk shirts"],"Chemises coton & soie":["Chemises coton & soie","Cotton & silk shirts"]};
-const CAT1 = {...TYPE1,"Chemises soie":["Chemise en soie","Silk shirt"],"Chemises coton & soie":["Chemise coton & soie","Cotton & silk shirt"]};
+const CAT = {...TYPE,"Chemises soie":["Chemises 100 % soie","100% silk shirts"],"Chemises coton & soie":["Chemises coton & soie","Cotton & silk shirts"]};
+const CAT1 = {...TYPE1,"Chemises soie":["Chemise 100 % soie","100% silk shirt"],"Chemises coton & soie":["Chemise coton & soie","Cotton & silk shirt"]};
 const CATS = ["Manteaux","Vestes","Chemises soie","Chemises coton & soie","Étoles"];
 const catOf = p => p.cat||p.type;
 /* Taille unique par pièce : "S/M", "M/L" ou "L/XL" (champ p.taille ; null tant qu'elle n'est pas confirmée) */
