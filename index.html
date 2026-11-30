@@ -1356,7 +1356,7 @@ V.pieces=(q)=>{
 V.piece=(h,q)=>{
   const p=find(h); if(!p) return V.nf();
   const two=p.int.length>0, view=q.get("vue")||(p.ext.length?"ext":(two?"int":"ext"));
-  const imgs=two?(view==="int"?p.int:p.ext):photos(p), s=STATES[p.etat];
+  const imgs=[...p.ext,...p.int], s=STATES[p.etat]; /* galerie unique : extérieur puis intérieur */
   const gal=imgs.length?imgs.map((im,i)=>`<figure class="frame"><img src="${IMG[im.k]}" alt="${L(im.alt)}"><figcaption>${title(p)} — ${String(i+1).padStart(2,"0")}/${String(imgs.length).padStart(2,"0")}</figcaption></figure>`).join("")
     :`<div class="empty-frame">${view==="int"?x("Intérieur","Inside"):x("Pièce seule, face et dos","Piece alone, front and back")} — ${x("photographie à réaliser","photograph to be taken")}</div>`;
   let act="";
@@ -1375,7 +1375,7 @@ V.piece=(h,q)=>{
   return {title:`${title(p)} — Emile Garçon`, bar, html:`<div class="wrap">
     <nav class="crumbs" aria-label="${x("Fil d’Ariane","Breadcrumb")}"><ol><li><a href="#/collection">${t("nav.pieces")}</a></li><li><a href="#/collection?cat=${encodeURIComponent(catOf(p))}">${x(CAT[catOf(p)][0],CAT[catOf(p)][1])}</a></li><li aria-current="page">${p.t}</li></ol></nav>
     <div class="pdp">
-      <div>${two?`<div class="toggle chips" role="group" aria-label="${x("Vue de la pièce","Piece view")}"><button type="button" data-view="ext" aria-pressed="${view==="ext"}">${x("Extérieur","Outside")}</button><button type="button" data-view="int" aria-pressed="${view==="int"}">${x("Intérieur","Inside")}</button></div>`:""}
+      <div>
         <div class="gallery" aria-live="polite">${gal}</div><div class="more-photos"><p>${x("D’autres photos de cette pièce, détails, doublure, vous sont envoyées sur demande. Les foulards n’étant ni identiques ni symétriques, les photos présentées peuvent ne pas montrer la pièce dans son intégralité.","More photos of this piece, details, lining, are sent to you on request. As the scarves are neither identical nor symmetrical, the photos shown may not show the whole piece.")} <a class="link" data-mp href="mailto:${STUDIO_MAIL}?subject=${encodeURIComponent(x("Photos supplémentaires — ","Additional photos — ")+title(p))}&body=${encodeURIComponent(x(`Bonjour,\n\nJe suis intéressé par la pièce suivante : ${title(p)}.\nPourriez-vous m’envoyer des photos supplémentaires (détails, doublure) ?\n\nMerci et à bientôt,\n`,`Hello,\n\nI am interested in the following piece: ${title(p)}.\nCould you send me additional photos (details, lining)?\n\nThank you,\n`))}">${x("Demander des photos","Request photos")}</a></p><div class="mp-box" hidden><p class="mp-h">${x("Si votre messagerie ne s’ouvre pas, écrivez-nous à","If your email app does not open, write to us at")} <strong>${STUDIO_MAIL}</strong></p><pre class="mp-text">${esc(x("Objet : ","Subject: ")+(x("Photos supplémentaires — ","Additional photos — ")+title(p))+"\n\n"+x(`Bonjour,\n\nJe suis intéressé par la pièce suivante : ${title(p)}.\nPourriez-vous m’envoyer des photos supplémentaires (détails, doublure) ?\n\nMerci et à bientôt,\n`,`Hello,\n\nI am interested in the following piece: ${title(p)}.\nCould you send me additional photos (details, lining)?\n\nThank you,\n`))}</pre><button type="button" class="btn ghost mp-copy" data-mp-copy>${x("Copier le message","Copy the message")}</button></div></div></div>
       <div class="pinfo">
         <span class="eyebrow">${x(CAT1[catOf(p)][0],CAT1[catOf(p)][1])} — ${x("pièce unique","one of a kind")}</span>
