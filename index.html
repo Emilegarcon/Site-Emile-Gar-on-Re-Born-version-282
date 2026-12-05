@@ -1225,7 +1225,7 @@ function card(p,i=0){
       <a class="pname" href="#/piece/${p.h}">${p.t}</a>
       <p class="pdesc">${L(p.d)}</p>
       <div class="pmeta"><span>${x(CAT1[catOf(p)][0],CAT1[catOf(p)][1])} — ${x("pièce unique","one of a kind")}</span>${p.taille?`<span class="psize-card">${p.taille}</span>`:""}</div>
-      <div class="prow"><span class="price">${p.etat==="vendue"?"—":euro(p.prix)}</span>${right}</div>
+      <div class="prow"><span class="price">${euro(p.prix)}</span>${right}</div>
     </div></article>`;
 }
 function ccard(c){
@@ -1235,7 +1235,7 @@ function ccard(c){
   return `<article class="card ${c.etat==="vendue"?"sold":""}"><div class="media">${im?`<img class="ph" src="${IMG[im.k]}" alt="" loading="lazy">`:`<div class="empty">${x("Photographie à venir","Photograph to come")}</div>`}${draft?`<span class="badge sold">${L(STATES.brouillon)}</span>`:(c.etat==="vendue"?`<span class="badge sold">${L(STATES.vendue)}</span>`:`<span class="badge">${x("Pièce unique","One of a kind")}</span>`)}</div>
     <div class="info"><a class="pname" href="#/couture/${c.h}">${c.name}</a><p class="pdesc" style="flex:0;color:var(--ink)">${L(c.sous)}</p><p class="pdesc">${L(c.d)}</p>
     <div class="pmeta"><span>Couture — ${x("pièce d’exception","exceptional piece")}</span>${c.taille?`<span class="psize-card">${c.taille}</span>`:""}</div>
-    <div class="prow"><span class="price">${c.etat==="vendue"?"—":euro(c.prix)}</span>${right}</div></div></article>`;
+    <div class="prow"><span class="price">${euro(c.prix)}</span>${right}</div></div></article>`;
 }
 function near(p,n=4){
   return (p.couture?C.filter(c=>c.status==="ACTIVE"):P).filter(q=>q.h!==p.h&&q.etat!=="vendue").map(q=>({q,s:(q.type===p.type?2:0)+q.mat.filter(m=>p.mat.includes(m)).length+(q.motif&&q.motif===p.motif?3:0)+q.tech.filter(t=>p.tech.includes(t)).length})).sort((a,b)=>b.s-a.s).slice(0,n).map(o=>o.q);
@@ -1361,7 +1361,7 @@ V.piece=(h,q)=>{
   const gal=imgs.length?imgs.map((im,i)=>`<figure class="frame"><img src="${IMG[im.k]}" alt="${L(im.alt)}"><figcaption>${title(p)} — ${String(i+1).padStart(2,"0")}/${String(imgs.length).padStart(2,"0")}</figcaption></figure>`).join("")
     :`<div class="empty-frame">${view==="int"?x("Intérieur","Inside"):x("Pièce seule, face et dos","Piece alone, front and back")} — ${x("photographie à réaliser","photograph to be taken")}</div>`;
   let act="";
-  if(p.etat==="vendue") act=`<span class="status sold">${L(s)}</span><p class="pnote">${x("Cette pièce ne sera pas reproduite. Elle reste visible dans l’archive.","This piece will not be reproduced. It stays visible in the archive.")}</p><div class="actions"><a class="btn ghost full" href="#/collection${p.motif?`?motif=${slug(p.motif)}`:`?cat=${encodeURIComponent(p.type)}`}">${x("Voir des pièces proches","See related pieces")}</a></div>`;
+  if(p.etat==="vendue") act=`<span class="price">${euro(p.prix)}</span><span class="status sold">${L(s)}</span><p class="pnote">${x("Cette pièce ne sera pas reproduite. Elle reste visible dans l’archive.","This piece will not be reproduced. It stays visible in the archive.")}</p><div class="actions"><a class="btn ghost full" href="#/collection${p.motif?`?motif=${slug(p.motif)}`:`?cat=${encodeURIComponent(p.type)}`}">${x("Voir des pièces proches","See related pieces")}</a></div>`;
   else if(p.etat==="bonmarche") act=`<span class="price">${euro(p.prix)}</span><span class="status bonmarche">${L(s)}</span><p class="pnote">${x("Pendant son exposition au Bon Marché Rive Gauche, cette pièce n’est pas achetable en ligne. Elle y est disponible à l’essayage et à l’achat.","While on show at Le Bon Marché Rive Gauche, this piece cannot be bought online. It can be tried on and bought there.")}</p>`;
   else { const inb=bag.includes(p.h); act=`<span class="price">${euro(p.prix)}</span><span class="status ${s.c}">${L(s)}</span>
     <div class="actions"><button class="btn full" type="button" data-add="${p.h}" ${inb?"disabled":""}>${inb?x("Dans votre panier","In your bag"):x("Ajouter au panier","Add to bag")}</button>
@@ -1370,7 +1370,7 @@ V.piece=(h,q)=>{
   const links=(a,k)=>a.length?a.map(v=>`<a href="#/collection?${k}=${slug(v)}">${term(v)}</a>`).join("<br>"):tbd("à fournir","to supply");
   const where={dispo:x("En ligne et au 15 Galerie Vivienne","Online and at 15 Galerie Vivienne"),showroom:x("En ligne et au 15 Galerie Vivienne","Online and at 15 Galerie Vivienne"),bonmarche:"Bon Marché Rive Gauche",vendue:x("Archive","Archive")}[p.etat];
   const st=STORIES.filter(r=>r.pieces.includes(p.h));
-  const bar=p.etat==="vendue"?`<span class="status sold">${L(s)}</span><a class="add-btn" href="#/collection">${x("Pièces disponibles","Available pieces")}</a>`
+  const bar=p.etat==="vendue"?`<span class="price">${euro(p.prix)}</span><span class="status sold">${L(s)}</span><a class="add-btn" href="#/collection">${x("Pièces disponibles","Available pieces")}</a>`
     :p.etat==="bonmarche"?`<span class="price">${euro(p.prix)}</span><span class="status bonmarche">${L(s)}</span>`
     :`<span class="price">${euro(p.prix)}</span><button class="btn" type="button" data-add="${p.h}" ${bag.includes(p.h)?"disabled":""}>${bag.includes(p.h)?x("Au panier","In bag"):x("Ajouter au panier","Add to bag")}</button>`;
   return {title:`${title(p)} — Emile Garçon`, bar, html:`<div class="wrap">
@@ -1561,7 +1561,7 @@ V.creation=(h,q)=>{ const c=findC(h); if(!c) return V.nf();
   if(draft) act=`<span class="price">${euro(c.prix)}</span><span class="status sold">${L(STATES.brouillon)}</span>
       <p class="demo">${x("Ce produit est en brouillon dans Shopify : il n’apparaîtra pas sur le site tant qu’il ne sera pas activé. Il n’a pas encore de photo dans Shopify ; les images affichées ici sont celles que vous m’avez transmises.","This product is a draft in Shopify: it will not appear on the site until activated. It has no photo in Shopify yet; the images shown here are the ones you sent me.")}</p>
       <div class="actions"><a class="btn ghost full" href="#/showroom?objet=couture&piece=${c.h}">${x("Demander un rendez-vous","Request an appointment")}</a></div>`;
-  else if(c.etat==="vendue") act=`<span class="status sold">${L(STATES.vendue)}</span><p class="pnote">${x("Cette création ne sera pas reproduite.","This creation will not be reproduced.")}</p>`;
+  else if(c.etat==="vendue") act=`<span class="price">${euro(c.prix)}</span><span class="status sold">${L(STATES.vendue)}</span><p class="pnote">${x("Cette création ne sera pas reproduite.","This creation will not be reproduced.")}</p>`;
   else act=`<span class="price">${euro(c.prix)}</span><span class="status">${x("Pièce unique — disponible en ligne","One of a kind — available online")}</span>
       <div class="actions"><button class="btn full" type="button" data-add="${c.h}" ${inb?"disabled":""}>${inb?x("Dans votre panier","In your bag"):x("Ajouter au panier","Add to bag")}</button><a class="btn ghost full" href="#/showroom?objet=couture&piece=${c.h}">${x("Demander un rendez-vous au showroom","Book a showroom appointment")}</a></div>
       <p class="pnote">${x("Pièce unique : elle n’est pas réservée tant que la commande n’est pas validée.","One of a kind: it is not held until the order is confirmed.")}</p>`;
