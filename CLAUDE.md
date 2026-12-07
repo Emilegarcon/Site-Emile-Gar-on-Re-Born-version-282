@@ -38,6 +38,10 @@ GitHub Pages republie le site automatiquement (environ 1 minute). Domaine prévu
 - API 2026-10 : `productCreateMedia` est retiré (utiliser `productUpdate` avec `media`) ; `inventorySetQuantities` exige `changeFromQuantity` (0 pour une pièce neuve) et la directive `@idempotent(key:"…")`.
 - Pièce vendue : `etat:"vendue"` sur le site (ou retrait), produit **archivé** dans Shopify avec un stock à 0.
 - Ce qui n'est pas sur le site ne doit plus être disponible sur Shopify.
+- Faire (vente aux professionnels) : relié à Shopify par le canal « Faire: Sell Wholesale » depuis le 07/12/2026.
+  Synchro stock (emplacement Showroom), commandes, prix et contenu activées ; prix revendeur = 50 % du prix de vente ;
+  publication automatique des nouveaux produits Shopify. Pas d'accès direct à Faire : tout passe par Shopify
+  (pièce vendue → stock 0 + archivage, Faire suit). Les 45 anciennes fiches « Pièce Unique – Size… » sont hors ligne sur Faire.
 
 ## Ajouter une pièce (procédure habituelle)
 1. Convertir les photos en `.webp` dans `img/`, puis les ajouter à `IMG`.
@@ -53,4 +57,3 @@ GitHub Pages republie le site automatiquement (environ 1 minute). Domaine prévu
 - Presse : liens et certaines dates.
 - Faute sur l'étiquette d'Honoré (« Parc qu'il y a »).
 - Étole Velours & Soie : masquée, brouillon dans Shopify.
-- Page Compte : simulée (à relier aux comptes clients Shopify).
