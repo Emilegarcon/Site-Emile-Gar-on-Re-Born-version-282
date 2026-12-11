@@ -14,7 +14,7 @@ GitHub Pages republie le site automatiquement (environ 1 minute). Domaine prévu
 
 ## Structure (tout est dans `index.html`, une seule page)
 - Routeur par hash : `render()` appelle `V.home`, `V.pieces`, `V.piece`, `V.couture`, `V.creation`, `V.press`,
-  `V.legal`, `V.cgv`, `V.ship`, `V.reborn`, `V.maison`, `V.account`… Le paramètre `?s=<id>` fait défiler jusqu'à une section.
+  `V.legal`, `V.cgv`, `V.ship`, `V.pro` (page Professionnels → lien Faire Direct https://emilegarcon.faire.com), `V.reborn`, `V.maison`, `V.account`… Le paramètre `?s=<id>` fait défiler jusqu'à une section.
 - `P` : pièces (Re)Born. Champs : `h` (identifiant = handle Shopify), `t`, `type`, `cat`, `taille`, `sku`, `prix`,
   `etat` (`dispo` / `showroom` / `vendue` / `bonmarche`), `d`, `mat`, `tech`, `motif`, `ext:[{k,alt}]`, `int`.
 - `C` : collection Couture (même logique, champ `status`).
