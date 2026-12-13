@@ -10,6 +10,7 @@ GitHub Pages republie le site automatiquement (environ 1 minute). Domaine prévu
 - Le site est bilingue FR/EN : tout texte visible passe par `x("français","english")`.
 - **Ne jamais placer deux poses identiques côte à côte** dans une grille (voir `MODEL`, `POSE`, `spread()`).
 - Dans les vignettes, la description ne dépasse pas 3 lignes.
+- Accueil (« N pièces, N vies ») : `homePick()` montre autant de chemises soie, chemises coton & soie, vestes et manteaux (2 de chaque sur 8), complété par les autres familles si l’une manque de stock.
 - Ne pas écrire de mentions juridiques inventées : une info manquante s'écrit `T("…")` ou `tbd("fr","en")`.
 
 ## Structure (tout est dans `index.html`, une seule page)
