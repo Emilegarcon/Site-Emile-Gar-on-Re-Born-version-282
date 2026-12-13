@@ -34,7 +34,7 @@ GitHub Pages republie le site automatiquement (environ 1 minute). Domaine prévu
   secours Web3Forms (`FORM_KEY`) puis messagerie. Envoi des campagnes : Shopify Email.
 - Créer une pièce : `productCreate` → prix/SKU (`productVariantsBulkUpdate`, politique de stock DENY) →
   stock 1 sur l'emplacement `gid://shopify/Location/121753895254` (Showroom) → photos et textes alternatifs (pousser d'abord les images sur GitHub, puis `productUpdate(product:{id}, media:[…])` avec `originalSource` = `https://raw.githubusercontent.com/Emilegarcon/Site-Emile-Gar-on-Re-Born-version-282/<commit>/img/<fichier>.webp` ; les envois directs vers Shopify sont bloqués) →
-  publication sur les canaux 356149526870 (Boutique en ligne), 356149559638 (Shop), 356149592406 (Point de vente), 377695306070 (Headless : **obligatoire**, sinon `syncShop()` affiche la pièce comme vendue) et 373092221270 (Pinterest).
+  publication sur les canaux 356149526870 (Boutique en ligne), 356149559638 (Shop), 356149592406 (Point de vente), 377695306070 (Headless : **obligatoire**, sinon `syncShop()` affiche la pièce comme vendue), 373092221270 (Pinterest) et 384879067478 (Faire).
 - API 2026-10 : `productCreateMedia` est retiré (utiliser `productUpdate` avec `media`) ; `inventorySetQuantities` exige `changeFromQuantity` (0 pour une pièce neuve) et la directive `@idempotent(key:"…")`.
 - Pièce vendue : `etat:"vendue"` sur le site (ou retrait), produit **archivé** dans Shopify avec un stock à 0.
 - Ce qui n'est pas sur le site ne doit plus être disponible sur Shopify.
