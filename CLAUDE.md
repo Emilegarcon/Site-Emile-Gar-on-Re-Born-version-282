@@ -10,7 +10,7 @@ GitHub Pages republie le site automatiquement (environ 1 minute). Domaine prévu
 - Le site est bilingue FR/EN : tout texte visible passe par `x("français","english")`.
 - **Ne jamais placer deux poses identiques côte à côte** dans une grille (voir `MODEL`, `POSE`, `spread()`).
 - Dans les vignettes, la description ne dépasse pas 3 lignes.
-- Accueil (« N pièces, N vies ») : `homePick()` montre autant de chemises soie, chemises coton & soie, vestes et manteaux (2 de chaque sur 8), complété par les autres familles si l’une manque de stock.
+- Accueil (« N pièces, N vies ») : `homePick()` montre autant de chemises soie, chemises coton & soie, vestes et manteaux (2 de chaque sur 8), complété par les autres familles si l’une manque de stock. Dans chaque famille, priorité aux pièces les plus frappantes en photo, dans l’ordre de la liste `VEDETTE` : y placer chaque nouvelle pièce qui le mérite.
 - Ne pas écrire de mentions juridiques inventées : une info manquante s'écrit `T("…")` ou `tbd("fr","en")`.
 
 ## Structure (tout est dans `index.html`, une seule page)
@@ -48,7 +48,8 @@ GitHub Pages republie le site automatiquement (environ 1 minute). Domaine prévu
 1. Convertir les photos en `.webp` dans `img/`, puis les ajouter à `IMG`.
 2. Ajouter l'entrée dans `P` (prénom masculin d'époque comme nom, taille, prix, matières, description FR/EN).
 3. Créer le produit Shopify, puis reporter l'identifiant de variante dans `SHOP.vid`.
-4. Vérifier qu'aucune pose identique n'est voisine. Tester, commit, push.
+4. Si la photo de couverture est frappante (foulard bien visible, couleurs fortes, vue de face), l'ajouter à `VEDETTE` à son rang.
+5. Vérifier qu'aucune pose identique n'est voisine. Tester, commit, push.
 
 ## Reste à compléter avant lancement
 - CGV et page Livraison : transporteur et délai d'envoi.

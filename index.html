@@ -1200,9 +1200,17 @@ const POSE = {"manteau-leonard":"face","chemise-eustache":"face","veste-gaston":
 const poseOf = p => POSE[p.h] || "solo:"+p.h;
 const clash = (a,b) => (poseOf(a)===poseOf(b) ? 1000 : 0) + (modelOf(a)===modelOf(b) ? 1 : 0);
 // Accueil : autant de chemises soie, chemises coton & soie, vestes et manteaux (tour à tour), complété par le reste si une famille manque.
+// VEDETTE : pièces les plus frappantes en photo (foulard bien visible, couleurs fortes, vue de face), de la plus forte à la moins forte.
+// Une pièce absente de la liste passe après celles qui y sont ; une pièce vendue est ignorée.
+const VEDETTE=["chemise-seraphin","chemise-ernest","chemise-barthelemy","chemise-gatien",
+  "chemise-emile","chemise-gustave","chemise-eustache","chemise-amedee","chemise-octave","chemise-gontran",
+  "veste-maurice","veste-raoul","veste-hugues","veste-aristide",
+  "manteau-leonard","manteau-hilaire"];
 function homePick(list,n){
   const fam=p=>p.cat==="Chemises soie"?"soie":p.cat==="Chemises coton & soie"?"coton":p.type==="Vestes"?"veste":p.type==="Manteaux"?"manteau":"autre";
-  const order=spread(list), groups={soie:[],coton:[],veste:[],manteau:[]}, rest=[];
+  const rank=p=>{const i=VEDETTE.indexOf(p.h); return i<0?999:i;};
+  const order=spread(list).map((p,i)=>[p,i]).sort((a,b)=>rank(a[0])-rank(b[0])||a[1]-b[1]).map(a=>a[0]);
+  const groups={soie:[],coton:[],veste:[],manteau:[]}, rest=[];
   order.forEach(p=>(groups[fam(p)]||rest).push(p));
   const keys=Object.keys(groups), pick=[];
   while(pick.length<n && keys.some(k=>groups[k].length)) keys.forEach(k=>{ if(pick.length<n&&groups[k].length) pick.push(groups[k].shift()); });
