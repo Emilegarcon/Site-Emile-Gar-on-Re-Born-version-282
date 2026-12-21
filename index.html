@@ -1229,11 +1229,24 @@ function homePick(list,n){
   const order=spread(list).map((p,i)=>[p,i]).sort((a,b)=>rank(a[0])-rank(b[0])||a[1]-b[1]).map(a=>a[0]);
   const groups={soie:[],coton:[],veste:[],manteau:[]}, rest=[];
   order.forEach(p=>(groups[fam(p)]||rest).push(p));
+  // Rotation hebdomadaire (semaine du lundi) : dans chaque famille, une pièce VEDETTE et une autre pièce changent chaque semaine.
+  const t=new Date(), w=Math.floor((Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/864e5+3)/7);
+  const turn=(a,k)=>a.length?a.slice(k%a.length).concat(a.slice(0,k%a.length)):a;
+  Object.keys(groups).forEach(k=>{ const g=groups[k], A=turn(g.filter(p=>rank(p)<999),w), B=turn(g.filter(p=>rank(p)===999),w);
+    groups[k]= A.length&&B.length ? [A[0],B[0],...A.slice(1),...B.slice(1)] : A.length ? A : B; });
   const keys=Object.keys(groups), pick=[];
   while(pick.length<n && keys.some(k=>groups[k].length)) keys.forEach(k=>{ if(pick.length<n&&groups[k].length) pick.push(groups[k].shift()); });
   keys.forEach(k=>rest.push(...groups[k]));
   while(pick.length<n && rest.length) pick.push(rest.shift());
-  return spread(pick);
+  // ordre sans même pose ni même mannequin côte à côte (recherche exhaustive bornée), sinon spread()
+  const base=spread(pick), out=[], used=base.map(()=>false); let steps=0;
+  const dfs=()=>{ if(out.length===base.length) return true; if(++steps>20000) return false;
+    const prev=out[out.length-1];
+    for(let i=0;i<base.length;i++){ const p=base[i]; if(used[i]) continue;
+      if(prev && (poseOf(p)===poseOf(prev) || (modelOf(p) && modelOf(p)===modelOf(prev)))) continue;
+      used[i]=true; out.push(p); if(dfs()) return true; out.pop(); used[i]=false; }
+    return false; };
+  return dfs() ? out : base;
 }
 function spread(list){
   const pool=list.slice(), out=[];
