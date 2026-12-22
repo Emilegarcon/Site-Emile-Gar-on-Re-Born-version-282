@@ -1212,7 +1212,7 @@ function drawCart(){
 
 /* Mannequins : deux pièces portées par le même mannequin ne s'affichent jamais côte à côte.
    L'ordre d'origine est conservé autant que possible ; seules les pièces qui se suivraient sont décalées. */
-const MODEL = {"chemise-eloi":"A","chemise-gedeon":"A","chemise-desire":"H","chemise-joachim":"K","manteau-melchior":"L","manteau-alcide":"K","chemise-celestin":"G","manteau-leonard":"J","chemise-eustache":"G","veste-gaston":"K","veste-hugues":"K","veste-cesaire":"L","veste-alphonse":"K","veste-aime":"K","manteau-hilaire":"J","chemise-marcellin":"K","chemise-lambert":"G","chemise-gontran":"J","chemise-philemon":"J","chemise-valere":"J","chemise-cyprien":"I","chemise-amedee":"I","chemise-firmin":"H","chemise-ernest":"G","chemise-clovis":"H","chemise-gatien":"G","chemise-aurelien":"H","chemise-seraphin":"H","chemise-barthelemy":"D","chemise-emile":"A","chemise-victor":"A","chemise-severin":"A","chemise-lazare":"A","chemise-eugene":"A","chemise-florentin":"A","chemise-leopold":"A","chemise-octave":"A","chemise-auguste":"A",
+const MODEL = {"chemise-eloi":"A","chemise-gedeon":"A","chemise-desire":"H","chemise-joachim":"D","manteau-melchior":"L","manteau-alcide":"D","chemise-celestin":"G","manteau-leonard":"J","chemise-eustache":"G","veste-gaston":"D","veste-hugues":"D","veste-cesaire":"L","veste-alphonse":"D","veste-aime":"D","manteau-hilaire":"J","chemise-marcellin":"D","chemise-lambert":"G","chemise-gontran":"J","chemise-philemon":"J","chemise-valere":"J","chemise-cyprien":"I","chemise-amedee":"I","chemise-firmin":"H","chemise-ernest":"G","chemise-clovis":"H","chemise-gatien":"G","chemise-aurelien":"H","chemise-seraphin":"H","chemise-barthelemy":"D","chemise-emile":"A","chemise-victor":"A","chemise-severin":"A","chemise-lazare":"A","chemise-eugene":"A","chemise-florentin":"A","chemise-leopold":"A","chemise-octave":"A","chemise-auguste":"A",
   "chemise-felix":"B","chemise-isidore":"B","chemise-gaspard":"B","chemise-gustave":"B",
   "chemise-jules":"C","chemise-hippolyte":"C","chemise-barnabe":"C","chemise-leon":"C","chemise-gaston":"C","manteau-edmond":"C","manteau-anatole":"C","veste-marceau":"C","veste-raoul":"C","veste-fernand":"C","veste-maurice":"C","veste-honore":"C","veste-marius":"C","veste-aristide":"C","manteau-ambroise":"C","manteau-clement":"C",
   "veste-theodore":"D","chemise-lucien":"D","chemise-hector":"D","chemise-leandre":"D",
@@ -1220,7 +1220,7 @@ const MODEL = {"chemise-eloi":"A","chemise-gedeon":"A","chemise-desire":"H","che
 const modelOf = p => MODEL[p.h] || (photos(p).length ? "solo:"+p.h : "vide");
 /* Pose de la photo de couverture : deux pièces de même pose ne se suivent jamais. */
 const POSE = {"manteau-melchior":"ouvert","manteau-alcide":"face","chemise-celestin":"assis","manteau-leonard":"face","chemise-eustache":"face","veste-gaston":"face-main-poche-b","veste-hugues":"face-main-poche","veste-cesaire":"trois-quarts","veste-aime":"face","manteau-hilaire":"face","chemise-marcellin":"trois-quarts","chemise-lambert":"assis","chemise-gontran":"face-main-poche","chemise-philemon":"face","chemise-valere":"profil","chemise-cyprien":"bras-croises","chemise-amedee":"face","chemise-firmin":"face-mains-poches","chemise-ernest":"pied","chemise-clovis":"main-col","chemise-gatien":"dos","chemise-aurelien":"dos","chemise-seraphin":"face","chemise-barthelemy":"trois-quarts",
-  "manteau-basile":"ouvert","manteau-edmond":"ouvert","veste-raoul":"ouvert","veste-fernand":"ouvert","veste-maurice":"ouvert","veste-alphonse":"ouvert","chemise-joachim":"face-mains-poches","chemise-desire":"assis","chemise-gedeon":"face-mains-poches","chemise-eloi":"face-main-poche",
+  "manteau-basile":"ouvert","manteau-edmond":"ouvert","veste-raoul":"ouvert","veste-fernand":"ouvert","veste-maurice":"ouvert","veste-alphonse":"ouvert","chemise-joachim":"trois-quarts","chemise-desire":"assis","chemise-gedeon":"face-mains-poches","chemise-eloi":"face-main-poche",
   "manteau-anatole":"face","veste-marceau":"face","veste-honore":"face","veste-marius":"face","chemise-jules":"face","chemise-gaston":"face","chemise-armand":"face",
   "chemise-emile":"poche","chemise-octave":"assis","chemise-leon":"poche","chemise-gustave":"poche","manteau-chihiro":"poche",
   "veste-theodore":"profil","chemise-lucien":"profil","chemise-hector":"profil","chemise-victor":"profil",
@@ -1247,20 +1247,30 @@ function homePick(list,n){
   Object.keys(groups).forEach(k=>{ const g=groups[k], A=turn(g.filter(p=>rank(p)<999),w), B=turn(g.filter(p=>rank(p)===999),w);
     groups[k]= A.length&&B.length ? [A[0],B[0],...A.slice(1),...B.slice(1)] : A.length ? A : B; });
   const keys=Object.keys(groups), pick=[];
-  while(pick.length<n && keys.some(k=>groups[k].length)) keys.forEach(k=>{ if(pick.length<n&&groups[k].length) pick.push(groups[k].shift()); });
+  // au plus 2 pièces du même mannequin sur l’accueil, quand c’est possible
+  const seen={}, take=g=>{ let i=g.findIndex(p=>(seen[modelOf(p)]||0)<2); if(i<0) i=0; const p=g.splice(i,1)[0]; seen[modelOf(p)]=(seen[modelOf(p)]||0)+1; return p; };
+  while(pick.length<n && keys.some(k=>groups[k].length)) keys.forEach(k=>{ if(pick.length<n&&groups[k].length) pick.push(take(groups[k])); });
   keys.forEach(k=>rest.push(...groups[k]));
-  while(pick.length<n && rest.length) pick.push(rest.shift());
-  // ordre sans même pose ni même mannequin côte à côte (recherche exhaustive bornée), sinon spread()
-  const base=spread(pick), out=[], used=base.map(()=>false); let steps=0;
-  const dfs=()=>{ if(out.length===base.length) return true; if(++steps>20000) return false;
-    const prev=out[out.length-1];
-    for(let i=0;i<base.length;i++){ const p=base[i]; if(used[i]) continue;
-      if(prev && (poseOf(p)===poseOf(prev) || (modelOf(p) && modelOf(p)===modelOf(prev)))) continue;
-      used[i]=true; out.push(p); if(dfs()) return true; out.pop(); used[i]=false; }
-    return false; };
-  return dfs() ? out : base;
+  while(pick.length<n && rest.length) pick.push(take(rest));
+  return spread(pick);
 }
+// Ordre d’une grille : ni même pose ni même mannequin côte à côte (recherche bornée), sinon ordre glouton.
 function spread(list){
+  const base=spreadGreedy(list);
+  // si l’ordre parfait est impossible (trop de poses identiques), on garde au moins des mannequins différents, puis des poses différentes
+  const tries=[(a,b)=>poseOf(a)===poseOf(b)||modelOf(a)===modelOf(b), (a,b)=>modelOf(a)===modelOf(b), (a,b)=>poseOf(a)===poseOf(b)];
+  for(const clash of tries){
+    const out=[], used=base.map(()=>false); let steps=0;
+    const dfs=()=>{ if(out.length===base.length) return true; if(++steps>50000) return false;
+      const prev=out[out.length-1];
+      for(let i=0;i<base.length;i++){ if(used[i] || (prev && clash(base[i],prev))) continue;
+        used[i]=true; out.push(base[i]); if(dfs()) return true; out.pop(); used[i]=false; }
+      return false; };
+    if(dfs()) return out;
+  }
+  return base;
+}
+function spreadGreedy(list){
   const pool=list.slice(), out=[];
   // reste-t-il une disposition possible sans deux poses identiques côte à côte, sachant que la dernière pièce posée a la pose « last » ?
   const feasible=(rest,last)=>{ const n=rest.length, c={}; rest.forEach(p=>{const g=poseOf(p); c[g]=(c[g]||0)+1;});
