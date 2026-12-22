@@ -1217,7 +1217,9 @@ const MODEL = {"chemise-eloi":"A","chemise-gedeon":"A","chemise-desire":"H","che
   "chemise-jules":"C","chemise-hippolyte":"C","chemise-barnabe":"C","chemise-leon":"C","chemise-gaston":"C","manteau-edmond":"C","manteau-anatole":"C","veste-marceau":"C","veste-raoul":"C","veste-fernand":"C","veste-maurice":"C","veste-honore":"C","veste-marius":"C","veste-aristide":"C","manteau-ambroise":"C","manteau-clement":"C",
   "veste-theodore":"D","chemise-lucien":"D","chemise-hector":"D","chemise-leandre":"D",
   "manteau-chihiro":"E","manteau-basile":"F","chemise-achille":"G","chemise-valentin":"G","chemise-rodolphe":"G","chemise-theophile":"G","chemise-anselme":"G","chemise-prosper":"G","chemise-ferdinand":"G","chemise-evariste":"G"};
-const modelOf = p => MODEL[p.h] || (photos(p).length ? "solo:"+p.h : "vide");
+// Mannequins qui se ressemblent (même allure sur les vignettes) : traités comme un seul pour l’ordre des grilles.
+const LOOK = {G:"A", I:"B", J:"C", F:"E", L:"E"};
+const modelOf = p => MODEL[p.h] ? (LOOK[MODEL[p.h]]||MODEL[p.h]) : (photos(p).length ? "solo:"+p.h : "vide");
 /* Pose de la photo de couverture : deux pièces de même pose ne se suivent jamais. */
 const POSE = {"manteau-melchior":"ouvert","manteau-alcide":"face","chemise-celestin":"assis","manteau-leonard":"face","chemise-eustache":"face","veste-gaston":"face-main-poche-b","veste-hugues":"face-main-poche","veste-cesaire":"trois-quarts","veste-aime":"face","manteau-hilaire":"face","chemise-marcellin":"trois-quarts","chemise-lambert":"assis","chemise-gontran":"face-main-poche","chemise-philemon":"face","chemise-valere":"profil","chemise-cyprien":"bras-croises","chemise-amedee":"face","chemise-firmin":"face-mains-poches","chemise-ernest":"pied","chemise-clovis":"main-col","chemise-gatien":"dos","chemise-aurelien":"dos","chemise-seraphin":"face","chemise-barthelemy":"trois-quarts",
   "manteau-basile":"ouvert","manteau-edmond":"ouvert","veste-raoul":"ouvert","veste-fernand":"ouvert","veste-maurice":"ouvert","veste-alphonse":"ouvert","chemise-joachim":"trois-quarts","chemise-desire":"assis","chemise-gedeon":"face-mains-poches","chemise-eloi":"face-main-poche",
