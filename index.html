@@ -129,8 +129,6 @@ html.gate-open,html.gate-open body{overflow:hidden;height:100%}
 .btn:hover{transform:translateY(-1px)}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
 .btn.ghost:hover{border-color:var(--ink)}
-.share-wa{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:inherit;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
-.count-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
 .btn.full{width:100%}
 .btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
 .add-btn{font-family:var(--body);font-size:11.5px;letter-spacing:.03em;text-transform:uppercase;background:none;border:1px solid var(--ink);color:var(--ink);padding:9px 14px;cursor:pointer;min-height:38px;transition:background .2s,color .2s}
@@ -1438,9 +1436,6 @@ V.home=()=>{
   </div></section>`:""}`};
 };
 
-/* Liens à partager : pages statiques (dossiers du même nom) qui donnent un aperçu propre sur WhatsApp, puis renvoient ici */
-const SHARE={"all":"collection","Manteaux":"manteaux","Vestes":"vestes","Chemises soie":"chemises-soie","Chemises coton & soie":"chemises-coton-soie"};
-const shareWa=(path,cls="share-wa")=>`<a class="${cls}" href="https://wa.me/?text=${encodeURIComponent("https://emilegarcon.com/"+path+"/")}" target="_blank" rel="noopener">${x("Partager sur WhatsApp","Share on WhatsApp")}</a>`;
 V.pieces=(q)=>{
   const cat=(c=>HIDDEN_TYPES.includes(c)||!(c==="all"||CATS.includes(c)||c==="Chemises")?"all":c)(q.get("cat")||"all"), st=q.get("etat")||"visible";
   const f=["motif","mat","tech"].map(k=>[k,q.get(k)]).filter(a=>a[1]);
@@ -1468,7 +1463,7 @@ V.pieces=(q)=>{
     </div>
   </div>
   <section class="coll-cream coll-band"><div class="wrap">
-    <div class="count-row"><p class="count" role="status">${list.length} ${x(list.length>1?"pièces":"pièce",list.length>1?"pieces":"piece")}</p>${!archive&&!f.length&&!tl&&SHARE[cat]?shareWa(SHARE[cat]):""}</div>
+    <p class="count" role="status">${list.length} ${x(list.length>1?"pièces":"pièce",list.length>1?"pieces":"piece")}</p>
     <div class="product-grid">${list.length?spread(list).map(card).join(""):`<div class="none">${x("Aucune pièce ne correspond à ces critères.","No piece matches these filters.")} <a href="#/collection">${x("Voir toutes les pièces","See all pieces")}</a></div>`}</div>
   </div></section>`};
 };
@@ -1664,7 +1659,7 @@ V.couture=()=>{
   <section id="creations" class="cp-sec" tabindex="-1" style="border-top:1px solid var(--line);padding-top:clamp(40px,5vw,64px)"><div class="wrap">
     ${head(x("Les créations","The creations"),x("Pièces d’exception","Exceptional pieces"),x("Chaque création existe en un seul exemplaire. Elle peut s’acheter en ligne ou se découvrir au showroom, sur rendez-vous.","Each creation exists only once. It can be bought online or discovered at the showroom, by appointment."))}
     <div class="product-grid grid3">${cspread(C).map(ccard).join("")}</div>
-    <div class="cta" style="justify-content:center;margin-top:clamp(40px,5vw,64px)"><a class="btn" href="#/showroom?objet=couture">${x("Demander un rendez-vous Couture","Request a Couture appointment")}</a>${shareWa("couture","btn ghost")}</div>
+    <div class="cta" style="justify-content:center;margin-top:clamp(40px,5vw,64px)"><a class="btn" href="#/showroom?objet=couture">${x("Demander un rendez-vous Couture","Request a Couture appointment")}</a></div>
   </div></section>
 </div>`};
 };
