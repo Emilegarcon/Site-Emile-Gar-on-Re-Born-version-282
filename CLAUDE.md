@@ -63,5 +63,5 @@ GitHub Pages republie le site automatiquement (environ 1 minute). Domaine prévu
 - Hébergeur à confirmer (GitHub Pages pour le site, Shopify pour le paiement). Pages légales datées du 23/12/2026 : changer la date à chaque modification. Cookies publicitaires ajoutés un jour → bandeau de consentement obligatoire.
 - Récits de La Maison affichés depuis le 23/12/2026 (`SHOW_STORIES` = true). Reste : page Couture (origine, point de départ, cadre photo vide).
 - Presse : liens L’Officiel et Entreprendre, dates de 4 parutions papier et de l’article Pitti Uomo inconnus (Emile ne les a pas) ; les ajouter si on les retrouve.
-- Faute sur l'étiquette d'Honoré (« Parc qu'il y a »).
+- (fait 23/12/2026) Faute sur l'étiquette d'Honoré corrigée dans la photo IMG_HONORE_4.
 - Étole Velours & Soie : masquée, brouillon dans Shopify.
