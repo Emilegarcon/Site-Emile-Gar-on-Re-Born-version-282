@@ -24,7 +24,7 @@ GitHub Pages republie le site automatiquement (environ 1 minute). Domaine prévu
 - `IMG` : clé → chemin `img/*.webp`. Images de presse dans `img/presse/`.
 - `PRESS` : articles de presse. `STATES`, `buyable()` : états de vente.
 - Panier : `bag` (localStorage), `drawCart()`, `goCheckout()`.
-- Liens à partager (aperçu propre) : emilegarcon.com/collection, /manteaux, /vestes, /chemises-soie, /chemises-coton-soie (dossiers du même nom ; image d’aperçu à changer si la pièce est vendue).
+- Liens à partager (aperçu propre) : emilegarcon.com/collection, /manteaux, /vestes, /chemises-soie, /chemises-coton-soie, /archive (dossiers du même nom ; image d’aperçu à changer si la pièce est vendue).
 - Lien à partager pour la Couture : **emilegarcon.com/couture** (page `couture/index.html` : titre, description et image d’aperçu pour WhatsApp, Instagram, etc., puis redirection vers `/#/couture`). Les adresses en `#/…` montrent toujours l’aperçu de l’accueil, car les aperçus ne lisent pas ce qui suit le `#`. Pour que l’adresse copiée dans la barre du navigateur fonctionne aussi, `syncPath()` y affiche `/couture/#/couture`, `/manteaux/#/collection?cat=Manteaux`… (table `SHARE_PATHS`) ; en ligne, `<base href="/">` garde les chemins relatifs à la racine et les liens `#…` sont interceptés pour ne pas recharger la page. Tester en HTTP (pas en `file://`).
 - Pages statiques `retours.html` et `contact.html` (lisibles sans JavaScript, exigées par Pinterest pour les commerçants) et données structurées JSON-LD dans `<head>` : **à tenir à jour** si la politique de retour, les frais d’envoi ou les coordonnées changent.
 
