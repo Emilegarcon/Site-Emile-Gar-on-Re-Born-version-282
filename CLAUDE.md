@@ -58,7 +58,7 @@ GitHub Pages republie le site automatiquement (environ 1 minute). Domaine prévu
 5. Vérifier qu'aucune pose identique n'est voisine. Tester, commit, push.
 
 ## Reste à compléter avant lancement
-- CGV et page Livraison : transporteur et délai d'envoi.
+- (fait) Délai d’envoi : 3 à 6 jours ouvrés.
 - Médiateur de la consommation : CM2C, adhésion du 23/12/2026 (48 € HT, 3 ans) — renouveler avant le 23/12/2029.
 - Hébergeur à confirmer (GitHub Pages pour le site, Shopify pour le paiement), cookies, dates des pages légales.
 - Deux récits « Récit à écrire », page Couture (origine, point de départ, cadre photo vide).
