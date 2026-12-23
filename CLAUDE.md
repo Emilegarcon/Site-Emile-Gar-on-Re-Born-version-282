@@ -5,6 +5,7 @@ GitHub Pages republie le site automatiquement (environ 1 minute). Domaine prévu
 
 ## Règles de travail
 - Répondre en français, directement, sans flatterie. Indiquer le niveau de confiance quand c'est incertain.
+- Résumés de fin d’action courts : 2 à 4 lignes, l’essentiel et ce qui reste à faire, sans détail technique.
 - Ne jamais utiliser la tournure « ce n'est pas X, c'est Y ».
 - Après chaque modification : tester (Playwright, Chromium dans `/opt/pw-browsers/chromium`), commit, `git push origin main`.
 - Le site est bilingue FR/EN : tout texte visible passe par `x("français","english")`.
