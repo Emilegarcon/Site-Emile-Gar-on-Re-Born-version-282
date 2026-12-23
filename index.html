@@ -1647,6 +1647,11 @@ V.couture=()=>{
       <div class="cta"><a class="btn" href="#/showroom?objet=couture">${x("Demander un rendez-vous","Request an appointment")}</a><button type="button" class="btn ghost" data-goto="creations">${x("Voir les créations","See the creations")}</button></div></div>
     <div class="hero-visual"><figure class="frame"><img src="${IMG.CT_NOIR1_2}" alt="${L(findC("manteau-en-cachemire-noir").ext[0].alt)}"><figcaption>${findC("manteau-en-cachemire-noir").name} — ${L(findC("manteau-en-cachemire-noir").sous)}</figcaption></figure></div>
   </div></section>
+  <section id="creations" class="cp-sec" tabindex="-1" style="border-top:1px solid var(--line);padding-top:clamp(40px,5vw,64px)"><div class="wrap">
+    ${head(x("Les créations","The creations"),x("Pièces d’exception","Exceptional pieces"),x("Chaque création existe en un seul exemplaire. Elle peut s’acheter en ligne ou se découvrir au showroom, sur rendez-vous.","Each creation exists only once. It can be bought online or discovered at the showroom, by appointment."))}
+    <div class="product-grid grid3">${cspread(C).map(ccard).join("")}</div>
+    <div class="cta" style="justify-content:center;margin-top:clamp(40px,5vw,64px)"><a class="btn" href="#/showroom?objet=couture">${x("Demander un rendez-vous Couture","Request a Couture appointment")}</a></div>
+  </div></section>
   <section class="cp-sec" style="padding-top:clamp(40px,5vw,64px);border-top:1px solid var(--line)"><div class="wrap">
     ${head(x("La différence Couture","What makes Couture"),x("Quatre exigences","Four standards"),x("Ce qui définit une création Couture.","What defines a Couture creation."))}
     <div class="index" style="grid-template-columns:repeat(4,1fr)">
@@ -1655,11 +1660,6 @@ V.couture=()=>{
       <div><span class="num">03</span><h3>${x("Broderie approfondie","In-depth embroidery")}</h3><p style="color:var(--ink-soft);font-size:15px">${x("Une broderie main ample et minutieuse, composée pour chaque pièce.","Hand embroidery, ample and meticulous, composed for each piece.")}</p></div>
       <div><span class="num">04</span><h3>${x("Doublure intégrale","Full lining")}</h3><p style="color:var(--ink-soft);font-size:15px">${x("Des foulards vintage à l’intérieur de la pièce, des poches et des manches : plusieurs jours de travail pour la seule doublure.","Vintage scarves inside the piece, the pockets and the sleeves: several days of work for the lining alone.")}</p></div>
     </div>
-  </div></section>
-  <section id="creations" class="cp-sec" tabindex="-1" style="border-top:1px solid var(--line);padding-top:clamp(40px,5vw,64px)"><div class="wrap">
-    ${head(x("Les créations","The creations"),x("Pièces d’exception","Exceptional pieces"),x("Chaque création existe en un seul exemplaire. Elle peut s’acheter en ligne ou se découvrir au showroom, sur rendez-vous.","Each creation exists only once. It can be bought online or discovered at the showroom, by appointment."))}
-    <div class="product-grid grid3">${cspread(C).map(ccard).join("")}</div>
-    <div class="cta" style="justify-content:center;margin-top:clamp(40px,5vw,64px)"><a class="btn" href="#/showroom?objet=couture">${x("Demander un rendez-vous Couture","Request a Couture appointment")}</a></div>
   </div></section>
 </div>`};
 };
