@@ -1129,6 +1129,19 @@ const C = [
 const HIDDEN_TYPES = ["Étoles"];
 for(let i=P.length-1;i>=0;i--) if(HIDDEN_TYPES.includes(P[i].type)) P.splice(i,1);
 C.sort((a,b)=>a.num.localeCompare(b.num));
+/* Couture : créations qui se ressemblent (même allure) — jamais côte à côte ni l’une sous l’autre dans la grille de 3. Y ajouter toute nouvelle création semblable. */
+const CLOOK = {"veste-croisee-tartan-marine":"veste-bicolore","veste-croisee-noire-prince-de-galles":"veste-bicolore","veste-croisee-noire-pied-de-poule":"veste-bicolore",
+  "manteau-en-cachemire-noir":"manteau-noir","manteau-en-cachemire-noir-aux-parements-rouge":"manteau-noir"};
+function cspread(list,cols=3){
+  const lk=c=>CLOOK[c.h]||c.h;
+  for(const rule of [(o,i,c)=>(i&&lk(o[i-1])===lk(c))||(i>=cols&&lk(o[i-cols])===lk(c)), (o,i,c)=>i&&lk(o[i-1])===lk(c)]){
+    const out=[], used=list.map(()=>false); let steps=0;
+    const dfs=()=>{ if(out.length===list.length) return true; if(++steps>50000) return false;
+      for(let k=0;k<list.length;k++){ if(used[k]||rule(out,out.length,list[k])) continue; used[k]=true; out.push(list[k]); if(dfs()) return true; out.pop(); used[k]=false; }
+      return false; };
+    if(dfs()) return out; }
+  return list;
+}
 const findC = h => C.find(c=>c.h===h);
 const CNAME = () => LANG==="en" ? `The <em class="it-couture">Couture</em> collection` : `La collection <em class="it-couture">Couture</em>`;
 const CNAME_TXT = () => x("La collection Couture","The Couture collection");
@@ -1645,7 +1658,7 @@ V.couture=()=>{
   </div></section>
   <section id="creations" class="cp-sec" tabindex="-1" style="border-top:1px solid var(--line);padding-top:clamp(40px,5vw,64px)"><div class="wrap">
     ${head(x("Les créations","The creations"),x("Pièces d’exception","Exceptional pieces"),x("Chaque création existe en un seul exemplaire. Elle peut s’acheter en ligne ou se découvrir au showroom, sur rendez-vous.","Each creation exists only once. It can be bought online or discovered at the showroom, by appointment."))}
-    <div class="product-grid grid3">${C.map(ccard).join("")}</div>
+    <div class="product-grid grid3">${cspread(C).map(ccard).join("")}</div>
     <div class="cta" style="justify-content:center;margin-top:clamp(40px,5vw,64px)"><a class="btn" href="#/showroom?objet=couture">${x("Demander un rendez-vous Couture","Request a Couture appointment")}</a></div>
   </div></section>
 </div>`};
@@ -1690,7 +1703,7 @@ V.creation=(h,q)=>{ const c=findC(h); if(!c) return V.nf();
           <tr><th scope="row">${x("Entretien","Care")}</th><td>${x("Pressing professionnel uniquement","Professional dry cleaning only")}</td></tr>
         </tbody></table>
       </div></div></div>
-    <section class="related" style="margin-top:clamp(40px,6vw,72px);border-top:1px solid var(--line)"><div class="wrap">${head("Couture",x("Les autres créations","The other creations"),"",`<a class="link" href="#/couture">${x("Toutes les créations","All creations")}</a>`)}<div class="product-grid grid3">${others.map(ccard).join("")}</div></div></section></div>`};
+    <section class="related" style="margin-top:clamp(40px,6vw,72px);border-top:1px solid var(--line)"><div class="wrap">${head("Couture",x("Les autres créations","The other creations"),"",`<a class="link" href="#/couture">${x("Toutes les créations","All creations")}</a>`)}<div class="product-grid grid3">${cspread(others).map(ccard).join("")}</div></div></section></div>`};
 };
 
 /* Presse : une entrée par parution. type "print" (presse écrite) ou "web". date "AAAA-MM" ou "" si inconnue.
