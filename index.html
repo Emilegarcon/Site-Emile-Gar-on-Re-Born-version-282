@@ -1453,7 +1453,7 @@ V.pieces=(q)=>{
   });
   const fname=(k,v)=>{const e=idx(k).find(([s])=>slug(s)===v);return e?term(e[0]):v;};
   const archive=st==="vendue";
-  return {title:(archive?x("Archive","Archive"):x("La collection","The collection"))+" — Emile Garçon", html:`<div class="wrap">
+  return {title:(archive?x("Archive","Archive"):cat==="Chemises"?x("Chemises","Shirts"):cat!=="all"&&CAT[cat]?x(CAT[cat][0],CAT[cat][1]):x("La collection","The collection"))+" — Emile Garçon", html:`<div class="wrap">
     <div class="page-head coll-head"><span class="eyebrow">${archive?x("Archive — pièces vendues","Archive — sold pieces"):x("Pièces uniques, disponibles","One-of-a-kind pieces, available")}</span><h1 tabindex="-1">${archive?x("Archive","Archive"):x("La collection","The collection")}</h1>
       <p class="m-lede lede-wide">${archive?x("Les pièces qui ont trouvé preneur restent visibles avec leur histoire. Elles ne sont plus en vente.","Pieces that have found an owner remain visible with their story. They are no longer for sale."):x("Un seul exemplaire par pièce, chinée puis reprise et brodée à la main entre Tunis et Paris.<br class='br-d'> Sa taille, héritée du vêtement d’origine, est unique.","One of each piece, found, then reworked and embroidered by hand between Tunis and Paris.<br class='br-d'> Its size, inherited from the original garment, is unique.")}</p></div>
     <div class="filters">
