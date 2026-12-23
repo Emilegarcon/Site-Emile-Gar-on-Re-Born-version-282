@@ -62,6 +62,6 @@ GitHub Pages republie le site automatiquement (environ 1 minute). Domaine prévu
 - Médiateur de la consommation : CM2C, adhésion du 23/12/2026 (48 € HT, 3 ans) — renouveler avant le 23/12/2029.
 - Hébergeur à confirmer (GitHub Pages pour le site, Shopify pour le paiement). Pages légales datées du 23/12/2026 : changer la date à chaque modification. Cookies publicitaires ajoutés un jour → bandeau de consentement obligatoire.
 - Récits de La Maison affichés depuis le 23/12/2026 (`SHOW_STORIES` = true). Page Couture complète (vérifiée le 23/12/2026) ; la fiche affiche `mat` quand il est renseigné.
-- Presse : liens L’Officiel et Entreprendre, dates de 4 parutions papier et de l’article Pitti Uomo inconnus (Emile ne les a pas) ; les ajouter si on les retrouve.
+- Presse : lien Entreprendre, dates de 4 parutions papier et de l’article Pitti Uomo inconnus (Emile ne les a pas) ; les ajouter si on les retrouve.
 - (fait 23/12/2026) Faute sur l'étiquette d'Honoré corrigée dans la photo IMG_HONORE_4.
 - Étole Velours & Soie : masquée, brouillon dans Shopify.
