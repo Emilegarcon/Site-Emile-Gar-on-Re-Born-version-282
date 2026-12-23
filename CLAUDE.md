@@ -60,7 +60,7 @@ GitHub Pages republie le site automatiquement (environ 1 minute). Domaine prévu
 ## Reste à compléter avant lancement
 - (fait) Délai d’envoi : 3 à 6 jours ouvrés.
 - Médiateur de la consommation : CM2C, adhésion du 23/12/2026 (48 € HT, 3 ans) — renouveler avant le 23/12/2029.
-- Hébergeur à confirmer (GitHub Pages pour le site, Shopify pour le paiement), cookies, dates des pages légales.
+- Hébergeur à confirmer (GitHub Pages pour le site, Shopify pour le paiement). Pages légales datées du 23/12/2026 : changer la date à chaque modification. Cookies publicitaires ajoutés un jour → bandeau de consentement obligatoire.
 - Deux récits « Récit à écrire », page Couture (origine, point de départ, cadre photo vide).
 - Presse : liens et certaines dates.
 - Faute sur l'étiquette d'Honoré (« Parc qu'il y a »).
