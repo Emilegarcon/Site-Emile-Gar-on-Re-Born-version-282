@@ -12,7 +12,8 @@ const IMG=grab("IMG"), P=grab("P"), C=grab("C");
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
 const short=(s,n=190)=>s.length<=n?s:s.slice(0,s.lastIndexOf(" ",n))+"…";
 const LABEL={"Manteaux":"Manteau","Vestes":"Veste","Chemises soie":"Chemise 100 % soie","Chemises coton & soie":"Chemise coton & soie","Chemises":"Chemise","Étoles":"Étole"};
-const jpg=k=>{ const w=IMG[k]; if(!w) return null; const j="img/pinterest/"+path.basename(w).replace(/\.\w+$/,".jpg"); return fs.existsSync(path.join(root,j))?j:w; };
+const jpg=k=>{ const w=IMG[k]; if(!w) return null; const b=path.basename(w).replace(/\.\w+$/,".jpg"), o="img/og/"+b, j="img/pinterest/"+b; /* img/og : copie allégée (< 300 Ko, limite de WhatsApp) */
+  return fs.existsSync(path.join(root,o))?o:fs.existsSync(path.join(root,j))?j:w; };
 let n=0, missing=[];
 function page(dir,hash,title,desc,ph){
   const img=ph?jpg(ph.k):null; if(ph&&img&&!img.endsWith(".jpg")) missing.push(ph.k);
