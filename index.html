@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script>/* en ligne : chemins relatifs depuis la racine, même quand l’adresse affichée est /couture/, /manteaux/… */if(/^https?:$/.test(location.protocol))document.write('<base href="/">');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="p:domain_verify" content="7274efdb8e758fd76d60383db7914a77"/>
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -2068,9 +2069,24 @@ document.getElementById("menu-x").addEventListener("click",()=>{closeMenu();docu
 document.getElementById("menu").addEventListener("click",e=>{ if(e.target.closest("a")) closeMenu(); });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ const g=document.getElementById("gate"); if(!g.hidden){closeGate("fr");return;} closeAll(); closeMenu(); } });
 window.addEventListener("hashchange",()=>render());
+/* Adresse partageable : sur les pages qui ont un lien à aperçu propre, la barre d’adresse montre /couture/, /manteaux/… (WhatsApp ne lit pas ce qui suit le #) */
+const SHARE_PATHS={"all":"/collection/","Manteaux":"/manteaux/","Vestes":"/vestes/","Chemises soie":"/chemises-soie/","Chemises coton & soie":"/chemises-coton-soie/"};
+function sharePath(){ const raw=location.hash.slice(1)||"/", [p,qs]=raw.split("?"), q=new URLSearchParams(qs||""), s=p.split("/").filter(Boolean);
+  if(s[0]==="couture"&&!s[1]) return "/couture/";
+  if(s[0]==="collection"&&[...q.keys()].every(k=>k==="cat"||k==="s")) return SHARE_PATHS[q.get("cat")||"all"]||"/";
+  return "/"; }
+let RH=null;
+function syncPath(){ RH=location.hash; if(!/^https?:$/.test(location.protocol)) return; const w=sharePath(); if(location.pathname!==w) history.replaceState(history.state,"",w+location.search+location.hash); }
+window.addEventListener("hashchange",syncPath);
+/* retour arrière entre deux adresses de chemins différents : le navigateur n’émet pas « hashchange » */
+window.addEventListener("popstate",()=>setTimeout(()=>{ if(location.hash!==RH){ render(); syncPath(); } },0));
+/* avec <base href="/">, un lien « #… » viserait « /#… » : on reste sur la même page en ne changeant que le fragment */
+document.addEventListener("click",e=>{ if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!document.querySelector("base")) return;
+  const a=e.target.closest('a[href^="#"]'); if(!a||(a.target&&a.target!=="_self")) return; const h=a.getAttribute("href");
+  e.preventDefault(); if(h.startsWith("#/")||h==="#"){ if(location.hash!==h) location.hash=h; } else { const t=document.getElementById(h.slice(1)); if(t){ t.scrollIntoView(); if(t.focus) t.focus(); } } });
 /* Liens externes (Pinterest…) sans fragment : ?piece=<handle> ouvre la fiche */
 (function(){const h=new URLSearchParams(location.search).get("piece");if(h&&!location.hash&&(P.some(p=>p.h===h)||C.some(c=>c.h===h)))history.replaceState(null,"",location.pathname+(C.some(c=>c.h===h)?"#/couture/":"#/piece/")+h);})();
-chrome(); render(); gate(); syncShop();
+chrome(); render(); syncPath(); gate(); syncShop();
 
 /* Typographie de marque : le « (Re) » de (Re)Born toujours en italique, partout où le nom s'affiche */
 (function(){
