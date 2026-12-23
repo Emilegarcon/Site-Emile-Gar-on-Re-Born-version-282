@@ -1357,7 +1357,7 @@ function near(p,n=4){
 }
 function idx(k){ const m=new Map(); P.forEach(p=>(k==="motif"?(p.motif?[p.motif]:[]):p[k]).forEach(v=>m.set(v,(m.get(v)||0)+1))); return [...m.entries()].sort((a,b)=>term(a[0]).localeCompare(term(b[0]))); }
 /* Récits de la Maison : masqués temporairement. Repasser à true pour les réafficher. */
-const SHOW_STORIES = false;
+const SHOW_STORIES = true;
 const head = (eyebrow,h,p,link) => `<div class="head"><div><span class="eyebrow">${eyebrow}</span><h2>${h}</h2>${p?`<p>${p}</p>`:""}</div>${link||""}</div>`;
 function storyCard(s){ return `<a class="story" href="#/maison/recits/${s.slug}"><span class="eyebrow">${x("Récit","Story")}</span><h3>${L(s.t)}</h3><p>${L(s.r)}</p>${s.body?"":`<p>${tbd("Récit à écrire","Story to be written")}</p>`}<div class="foot"><span>${L(s.c)}</span><span>${x("Lire","Read")}</span></div></a>`; }
 
