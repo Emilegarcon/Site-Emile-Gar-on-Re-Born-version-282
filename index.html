@@ -2073,6 +2073,8 @@ window.addEventListener("hashchange",()=>render());
 const SHARE_PATHS={"all":"/collection/","Manteaux":"/manteaux/","Vestes":"/vestes/","Chemises soie":"/chemises-soie/","Chemises coton & soie":"/chemises-coton-soie/"};
 function sharePath(){ const raw=location.hash.slice(1)||"/", [p,qs]=raw.split("?"), q=new URLSearchParams(qs||""), s=p.split("/").filter(Boolean);
   if(s[0]==="couture"&&!s[1]) return "/couture/";
+  if(s[0]==="couture"&&s[1]&&!s[2]&&C.some(c=>c.h===s[1])) return "/couture/"+s[1]+"/";
+  if(s[0]==="piece"&&s[1]&&!s[2]&&P.some(x=>x.h===s[1])) return "/piece/"+s[1]+"/";
   if(s[0]==="collection"&&q.get("etat")==="vendue"&&[...q.keys()].every(k=>k==="etat"||k==="s")) return "/archive/";
   if(s[0]==="collection"&&[...q.keys()].every(k=>k==="cat"||k==="s")) return SHARE_PATHS[q.get("cat")||"all"]||"/";
   return "/"; }
