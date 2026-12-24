@@ -381,6 +381,7 @@ section.cp-sec{padding-top:clamp(28px,3.2vw,44px)!important;padding-bottom:clamp
 header.site,body>footer,footer{background-image:linear-gradient(rgba(19,17,16,.80),rgba(19,17,16,.80)),url(img/TEX_ROULEAUX.webp)!important;background-size:cover!important;background-position:center!important}
 .h-oeuvre .head p,section.geste:not(.rb-steps) .head p,section.universe .head p{max-width:none}@media (min-width:1200px){.h-oeuvre .head p,section.geste:not(.rb-steps) .head p,section.universe .head p{white-space:normal}}
 br.br-d{display:none}@media (min-width:1200px){.m-lede.lede-wide{max-width:none!important}br.br-d{display:inline}}
+.m-lede.lede-soft{color:var(--ink-soft)!important}
 .menu-toggle.icon-btn{border:1px solid var(--gold);padding:0 12px 0 10px;height:38px;gap:8px;background:color-mix(in srgb,var(--bg) 70%,transparent)}
 .menu-toggle svg{width:18px;height:18px;stroke-width:1.8}
 .menu-lbl{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
@@ -1447,7 +1448,7 @@ V.pieces=(q)=>{
   const archive=st==="vendue";
   return {title:(archive?x("Archive","Archive"):cat==="Chemises"?x("Chemises","Shirts"):cat!=="all"&&CAT[cat]?x(CAT[cat][0],CAT[cat][1]):x("La collection","The collection"))+" — Emile Garçon", html:`<div class="wrap">
     <div class="page-head coll-head"><span class="eyebrow">${archive?x("Archive — pièces vendues","Archive — sold pieces"):x("Pièces uniques, disponibles","One-of-a-kind pieces, available")}</span><h1 tabindex="-1">${archive?x("Archive","Archive"):x("La collection","The collection")}</h1>
-      <p class="m-lede lede-wide">${archive?x("Les pièces qui ont trouvé preneur restent visibles avec leur histoire. Elles ne sont plus en vente.","Pieces that have found an owner remain visible with their story. They are no longer for sale."):x("Un seul exemplaire par pièce, chinée puis reprise et brodée à la main entre Tunis et Paris.<br class='br-d'> Sa taille, héritée du vêtement d’origine, est unique.","One of each piece, found, then reworked and embroidered by hand between Tunis and Paris.<br class='br-d'> Its size, inherited from the original garment, is unique.")}</p></div>
+      <p class="m-lede lede-wide lede-soft">${archive?x("Les pièces qui ont trouvé preneur restent visibles avec leur histoire. Elles ne sont plus en vente.","Pieces that have found an owner remain visible with their story. They are no longer for sale."):x("Un seul exemplaire par pièce, chinée puis reprise et brodée à la main entre Tunis et Paris.<br class='br-d'> Sa taille, héritée du vêtement d’origine, est unique.","One of each piece, found, then reworked and embroidered by hand between Tunis and Paris.<br class='br-d'> Its size, inherited from the original garment, is unique.")}</p></div>
     <div class="filters">
       <div class="chips" role="group" aria-label="${x("Catégorie","Category")}">${["all",...CATS].filter(c=>!HIDDEN_TYPES.includes(c)).map(c=>`<button type="button" data-cat="${c}" aria-pressed="${c===cat}">${c==="all"?x("Toutes","All"):x(CAT[c][0],CAT[c][1])}</button>`).join("")}</div>
       <div class="sel"><label for="f-taille">${x("Taille estimée","Estimated size")}</label><select id="f-taille"><option value="">${x("Toutes les tailles","All sizes")}</option>${SIZES.map(z=>`<option value="${z}" ${z===tl?"selected":""}>${z}</option>`).join("")}</select></div>
