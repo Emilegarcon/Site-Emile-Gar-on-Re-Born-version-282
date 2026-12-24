@@ -1377,18 +1377,7 @@ V.home=()=>{
     <div class="hero-visual"><figure class="frame"><img class="hero-img" src="${IMG.IMG_HERO_THEO}" alt="${x("Homme marchant sous une colonnade de pierre claire, en veste pied-de-poule ornée de fleurs ocre, chemise lie-de-vin et sac de cuir à la main","Man walking beneath a pale stone colonnade in a houndstooth jacket with ochre flowers, burgundy shirt and leather bag in hand")}"><figcaption>${title(find("veste-theodore"))} — ${find("veste-theodore").etat==="vendue"?x("pièce vendue, dans l’archive","sold, in the archive"):x("pièce unique","one of a kind")}</figcaption></figure></div>
   </div></section>
 
-  <section class="film" aria-labelledby="film-t"><div class="wrap">
-    <div class="head"><div><span class="eyebrow">${x("Le film","The film")}</span><h2 id="film-t">${x("La Maison, <em>racontée en images</em>","The House, <em>told in pictures</em>")}</h2><p>${x("La démarche, les mains et les lieux d’Emile Garçon, racontés par ses amis documentaristes Hugo Chabeur &amp; Mickael Royer.","Emile Garçon’s approach, hands and places, told by his friends, documentary filmmakers Hugo Chabeur &amp; Mickael Royer.")}</p></div><a class="link" href="https://www.youtube.com/watch?v=inqmNvPyIbY" target="_blank" rel="noopener">${x("Ouvrir sur YouTube","Open on YouTube")}</a></div>
-    <figure class="screen">
-      <div class="screen-in" id="film-screen">
-        <a class="poster" id="film-link" href="https://www.youtube.com/watch?v=inqmNvPyIbY" target="_blank" rel="noopener" aria-label="${x("Voir le film de la Maison Emile Garçon sur YouTube (nouvel onglet)","Watch the Emile Garçon House film on YouTube (new tab)")}">
-          <img src="${IMG.IMG_FILM_POSTER}" alt="">
-          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
-          <span class="poster-cap" aria-hidden="true"><span style="margin-left:auto">${x("Voir le film sur YouTube ↗","Watch on YouTube ↗")}</span></span>
-        </a>
-      </div>
-    </figure>
-  </div></section>
+  ${FILM()}
 
   <section class="h-oeuvre" style="padding-top:clamp(36px,4.5vw,56px);padding-bottom:clamp(36px,4.5vw,56px)"><div class="wrap">
     ${head(x("Pièces uniques","One-of-a-kind pieces"),x("Chaque pièce, <em>une toile à porter</em>","Each piece, <em>a canvas to wear</em>"),x("Un vêtement Emile Garçon se regarde comme une œuvre : il n’existe qu’une fois, il porte la trace des mains qui l’ont fait, et il a un nom.","An Emile Garçon garment is looked at like a work of art: it exists only once, it carries the trace of the hands that made it, and it has a name."))}
@@ -1516,6 +1505,19 @@ V.piece=(h,q)=>{
     <section class="related" style="margin-top:clamp(40px,6vw,72px);border-top:1px solid var(--line)"><div class="wrap">${head(x("À découvrir","Discover"),x("Pièces proches","Related pieces"),"",`<a class="link" href="#/collection">${x("Toute la collection","The whole collection")}</a>`)}<div class="product-grid">${spread(near(p,8)).filter((q,i,arr)=>i===0||clash(q,arr[i-1])===0).slice(0,4).map(card).join("")}</div></div></section>`};
 };
 
+/* Le film de la Maison (accueil et page Pourquoi (Re)Born ?) */
+const FILM=()=>`<section class="film" aria-labelledby="film-t"><div class="wrap">
+    <div class="head"><div><span class="eyebrow">${x("Le film","The film")}</span><h2 id="film-t">${x("La Maison, <em>racontée en images</em>","The House, <em>told in pictures</em>")}</h2><p>${x("La démarche, les mains et les lieux d’Emile Garçon, racontés par ses amis documentaristes Hugo Chabeur &amp; Mickael Royer.","Emile Garçon’s approach, hands and places, told by his friends, documentary filmmakers Hugo Chabeur &amp; Mickael Royer.")}</p></div><a class="link" href="https://www.youtube.com/watch?v=inqmNvPyIbY" target="_blank" rel="noopener">${x("Ouvrir sur YouTube","Open on YouTube")}</a></div>
+    <figure class="screen">
+      <div class="screen-in" id="film-screen">
+        <a class="poster" id="film-link" href="https://www.youtube.com/watch?v=inqmNvPyIbY" target="_blank" rel="noopener" aria-label="${x("Voir le film de la Maison Emile Garçon sur YouTube (nouvel onglet)","Watch the Emile Garçon House film on YouTube (new tab)")}">
+          <img src="${IMG.IMG_FILM_POSTER}" alt="">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
+          <span class="poster-cap" aria-hidden="true"><span style="margin-left:auto">${x("Voir le film sur YouTube ↗","Watch on YouTube ↗")}</span></span>
+        </a>
+      </div>
+    </figure>
+  </div></section>`;
 V.reborn=()=>{
   const steps=[
     [x("Chiner","Find"),x("Des vêtements rares repérés pour leur coupe et leur matière, des foulards de soie vintage, des soies naturelles issues de fins de stocks.","Rare garments chosen for their cut and cloth, vintage silk scarves, natural silks from end-of-line stock."),IMG.IMG_CHINER,""],
@@ -1546,6 +1548,7 @@ V.reborn=()=>{
         <figure class="frame"><img src="${IMG.IMG_AVANT}" alt="${x("Foulards vintage chinés, paisley et rayures, posés sur la table de l’atelier","Found vintage scarves, paisley and stripes, laid out on the workshop table")}" loading="lazy"><figcaption>${x("Avant","Before")} — ${x("foulards vintage chinés","found vintage scarves")}</figcaption></figure>
         <figure class="frame"><img src="${IMG.IMG_APRES}" alt="${x("Chemise portée assis : devant taillé dans le foulard rayé, poignets dans le foulard paisley, manches et col noirs","Shirt worn seated: front cut from the striped scarf, cuffs from the paisley scarf, black sleeves and collar")}" loading="lazy"><figcaption>${x("Après","After")} — ${x("la chemise terminée","the finished shirt")}</figcaption></figure>
       </div></div></section>
+    ${FILM()}
     <section class="reborn-word rb-quote"><div class="wrap"><span class="eyebrow">${x("Le regard du créateur","The designer’s eye")}</span>
       <figure class="reborn-quote"><blockquote lang="${LANG}">
         <p>${x("J’ai appris à regarder dans l’espace. L’architecture d’intérieur m’a donné la lumière, les volumes, le temps qui patine les matières. Le design d’objets m’a donné la main : un poids, un assemblage juste, un détail qui se révèle à l’usage.","I learned to see through space. Interior architecture gave me light, volume, the time that softens materials. Object design gave me the hand: a weight, a true joint, a detail that reveals itself in use.")}</p>
