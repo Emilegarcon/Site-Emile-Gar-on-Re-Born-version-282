@@ -47,3 +47,8 @@ for(const c of C){ const ph=[...c.ext,...(c.int||[])][0];
 for(const top of ["piece","couture"]) for(const d of fs.readdirSync(path.join(root,top),{withFileTypes:true}))
   if(d.isDirectory()&&!keep.has(top+"/"+d.name)) fs.rmSync(path.join(root,top,d.name),{recursive:true});
 console.log(n+" pages d’aperçu"+(missing.length?" ; sans JPG (image webp utilisée) : "+missing.join(", "):""));
+/* plan du site pour Google (sitemap.xml) */
+{
+  const urls=["","collection/","manteaux/","vestes/","chemises-soie/","chemises-coton-soie/","couture/","archive/","retours.html","contact.html",...[...keep].sort().map(k=>k+"/")];
+  fs.writeFileSync(path.join(root,"sitemap.xml"),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`+urls.map(u=>`<url><loc>https://emilegarcon.com/${u}</loc></url>`).join("\n")+`\n</urlset>\n`);
+  console.log(urls.length+" adresses dans sitemap.xml"); }

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Emile Garçon</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<script>
+/* Anciennes adresses (ancienne boutique Shopify) redirigées vers le site actuel. */
+(function(){
+  var p=decodeURIComponent(location.pathname).toLowerCase().replace(/^\/(fr|en)(?=\/)/,"").replace(/\/+$/,"");
+  var go=function(u){ location.replace(u); };
+  var COL={"":"/collection/","all":"/collection/","frontpage":"/collection/","nouveautes":"/collection/","etoles":"/collection/",
+    "manteaux":"/manteaux/","vestes":"/vestes/","chemises-soie":"/chemises-soie/","chemises-coton-et-soie":"/chemises-coton-soie/",
+    "chemises-coton-soie":"/chemises-coton-soie/","collection-couture":"/couture/","couture":"/couture/"};
+  var m=p.match(/\/products\/([^\/?#]+)/);
+  if(m){ var h=m[1]; if(h==="manteau-emile") h="chemise-emile";
+    var tryUrl=function(list){ if(!list.length) return go("/collection/");
+      fetch(list[0],{method:"HEAD"}).then(function(r){ r.ok?go(list[0]):tryUrl(list.slice(1)); }).catch(function(){ tryUrl(list.slice(1)); }); };
+    return tryUrl(["/piece/"+h+"/","/couture/"+h+"/"]); }
+  m=p.match(/^\/collections(?:\/([^\/]+))?/);
+  if(m) return go(COL[m[1]||""]||"/collection/");
+  if(/^\/pages\/contact/.test(p)) return go("/contact.html");
+  if(/^\/policies\/(refund|shipping)/.test(p)) return go("/retours.html");
+  if(/^\/policies\/terms/.test(p)) return go("/#/cgv");
+  if(/^\/policies\//.test(p)) return go("/#/mentions-legales");
+  if(/^\/(piece|couture)\//.test(p)) return go("/collection/");
+  go("/");
+})();
+</script>
+<style>body{margin:0;background:#131110;color:#EDE6D6;font-family:Helvetica,Arial,sans-serif;display:grid;place-items:center;min-height:100vh}a{color:#D2AE6C}</style>
+</head><body><p><a href="/">Emile Garçon</a></p></body></html>
