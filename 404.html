@@ -13,7 +13,7 @@
     "manteaux":"/manteaux/","vestes":"/vestes/","chemises-soie":"/chemises-soie/","chemises-coton-et-soie":"/chemises-coton-soie/",
     "chemises-coton-soie":"/chemises-coton-soie/","collection-couture":"/couture/","couture":"/couture/"};
   var m=p.match(/\/products\/([^\/?#]+)/);
-  if(m){ var h=m[1]; if(h==="manteau-emile") h="chemise-emile";
+  if(m){ var h=m[1]; if(h==="manteau-emile") h="chemise-emile"; if(h==="manteau-adolphe") h="manteau-corentin";
     var tryUrl=function(list){ if(!list.length) return go("/collection/");
       fetch(list[0],{method:"HEAD"}).then(function(r){ r.ok?go(list[0]):tryUrl(list.slice(1)); }).catch(function(){ tryUrl(list.slice(1)); }); };
     return tryUrl(["/piece/"+h+"/","/couture/"+h+"/"]); }
